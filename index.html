@@ -486,11 +486,12 @@ tr.current{color:var(--lime);background:#173d66}
 @media(orientation:portrait){
   #home .intro{top:62%}
   .credit{right:50%;transform:translateX(50%);bottom:max(1dvh,calc(env(safe-area-inset-bottom,0px) - 10px))}
-  @media(display-mode:standalone){
-    html,body{height:100%;background:#030c26}
-    #app{position:fixed;inset:0;height:auto;min-height:100lvh}
-    #home .intro{top:calc(63% - 8px)}
-  }
+  html.installed,html.installed body{height:max(100dvh,var(--visible-height,100%));background:#030c26}
+  .installed #app{height:100%}
+  .installed #home .intro{top:63%}
+  /* Only the caption sits below the tap target, above the home indicator. */
+  .installed #home .credit{bottom:max(6px,calc(env(safe-area-inset-bottom,0px) - 22px));padding-bottom:.25em}
+  .installed #home .tools{top:max(60px,var(--portrait-top))}
 }
 .footLinks #how:hover,.footLinks #records:hover{border-color:white}
 #finish #finalMode{line-height:1.4}
@@ -2458,6 +2459,26 @@ function createSound(storage){
   const canExpand=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
   const appleTouch=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  if(standalone){
+    const root=document.documentElement;
+    root.classList.add('installed');
+    // WebKit can update the visual viewport after launch or rotation.
+    const measure=()=>{
+      const view=window.visualViewport;
+      if(view&&Math.abs(view.scale-1)>.01)return;
+      const h=Math.round(Math.max(window.innerHeight,view?.height||0));
+      root.style.setProperty('--visible-height',h+'px');
+    };
+    let pending;
+    const refresh=()=>{
+      cancelAnimationFrame(pending);
+      pending=requestAnimationFrame(measure);
+    };
+    measure();
+    window.visualViewport?.addEventListener('resize',refresh);
+    for(const event of ['resize','pageshow','orientationchange'])window.addEventListener(event,refresh);
+    document.addEventListener('visibilitychange',refresh);
+  }
   const explainFull=()=>alert('Safari에서 공유 → 홈 화면에 추가를 선택하세요. ‘웹 앱으로 열기’가 보이면 켜고 추가한 뒤, 홈 화면의 REFIQ 아이콘으로 실행하면 주소창과 탭 없이 플레이할 수 있습니다.');
   show('full',canExpand||(appleTouch&&!standalone));
   if(!canExpand&&appleTouch)icon('full','expand','전체 화면 실행 방법');
