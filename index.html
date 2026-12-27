@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="REFIQ">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>REFIQ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23edff25' d='M2 1h16v12H4v6H2z'/%3E%3Cpath fill='%23ff5323' d='M4 1h7v6H4zm7 6h7v6h-7z'/%3E%3C/svg%3E">
@@ -473,7 +473,12 @@ tr.current{color:var(--lime);background:#173d66}
 .credit small{display:block;color:#cbdaef;font: .9em/1.25 Arial,sans-serif}
 @media(orientation:portrait){
   #home .intro{top:62%}
-  .credit{right:50%;transform:translateX(50%);bottom:max(1dvh,env(safe-area-inset-bottom))}
+  .credit{right:50%;transform:translateX(50%);bottom:max(1dvh,calc(env(safe-area-inset-bottom,0px) - 10px))}
+  @media(display-mode:standalone){
+    html,body{height:100%;background:#030c26}
+    #app{position:fixed;inset:0;height:auto;min-height:100lvh}
+    #home .intro{top:calc(63% - 8px)}
+  }
 }
 .footLinks #how:hover,.footLinks #records:hover{border-color:white}
 #finish #finalMode{line-height:1.4}
