@@ -799,7 +799,7 @@ tr.current{color:var(--lime);background:#173d66}
   <table><thead><tr><th>순위</th><th>닉네임</th><th>점수</th><th>성공률</th><th>오차</th></tr></thead><tbody id="rfList"></tbody></table>
   <button id="rfDaily">선택한 종목 시작</button>
   <p>오늘의 도전은 한국 시간 자정에 바뀌는 종합 10문제입니다. 로그인 후 닉네임을 설정한 계정의 첫 완주만 등록되며 이후에는 연습할 수 있습니다. 일반 종목은 개인 최고점으로 경쟁합니다. 이번 주는 월요일부터 집계합니다. 상위 30명과 내 최고 기록을 표시하며 동점은 성공 횟수, 평균 위치 오차 순입니다.</p>
-  <details><summary>로그인과 기록 공개 안내</summary><p>로그인은 선택입니다. 구글 계정 정보는 Supabase 인증에 쓰이며 순위표에는 닉네임과 경기 기록만 공개됩니다. 닉네임을 저장한 뒤 시작한 실전 단일 배속 경기만 자동 등록합니다. 오늘의 도전은 매일 첫 완주만 인정합니다. 재도전 점수는 제외합니다. 로그아웃 후에도 기존 기록은 남습니다.</p></details>
+  <details><summary>로그인과 기록 공개 안내</summary><p>일반 게임과 순위 조회는 로그인 없이 가능합니다. 오늘의 도전에는 구글 로그인과 닉네임이 필요합니다. 구글 계정 정보는 Supabase 인증에 쓰이며 순위표에는 닉네임과 경기 기록만 공개됩니다. 닉네임을 저장한 뒤 시작한 실전 단일 배속 경기만 자동 등록합니다. 오늘의 도전은 매일 첫 완주만 인정합니다. 재도전 점수는 제외합니다. 로그아웃 후에도 기존 기록은 남습니다.</p></details>
 </dialog>
 <script>/* Positions use metres from the halfway line towards the right goal.
    Player x is the projected goal-side edge of playable body parts.
@@ -2561,6 +2561,7 @@ function createLeague({available,preferred,speedLabel,play}){
     }finally{clearTimeout(timer)}
   }
   function account(){
+    $('dailyStart').querySelector('small').textContent=!uid?'로그인 필요':!nick?'닉네임 설정':'공식 기록 1일 1회';
     set('rfUser',nick|| (uid?'닉네임 설정':'게스트'));
     $('rfLogin').hidden=!!uid;$('rfLogout').hidden=!uid;$('rfEdit').hidden=!nick;
     $('rfForm').hidden=!uid||!!nick;
@@ -2582,6 +2583,7 @@ function createLeague({available,preferred,speedLabel,play}){
   }
   function caption(done=false){
     const k=game.value;
+    if(k==='daily'&&!nick)return set('rfDaily',uid?'닉네임 설정 후 도전하기':'구글 로그인 후 도전하기');
     set('rfDaily',k==='daily'?(done?'오늘의 도전 연습 · 기록 유지':'오늘의 도전 시작 · 종합 10문제 · 1배'):labels[k]+' 시작 · 실전 '+speedLabel(+pace.value));
   }
   async function board(){
@@ -2622,7 +2624,13 @@ function createLeague({available,preferred,speedLabel,play}){
   }
   $('rankClose').onclick=()=>dialog.close();
   game.onchange=()=>filters();period.onchange=pace.onchange=$('rfRefresh').onclick=board;
-  $('rfDaily').onclick=()=>{dialog.close();play(game.value,+pace.value)};
+  $('rfDaily').onclick=()=>{
+    if(game.value==='daily'&&!nick){
+      if(!uid)return $('rfLogin').click();
+      $('rfName').focus();return;
+    }
+    dialog.close();play(game.value,+pace.value)
+  };
   $('rfEdit').onclick=()=>{$('rfForm').hidden=false;$('rfName').focus()};
   $('rfForm').onsubmit=async e=>{
     e.preventDefault();
@@ -2639,6 +2647,7 @@ function createLeague({available,preferred,speedLabel,play}){
     if(location.origin+location.pathname!==site)return info('로그인은 '+site+' 에서 이용하세요.');
     if($('app').dataset.screen==='finish'&&!confirm('로그인하면 시작 화면으로 돌아갑니다. 이번 경기는 기기에만 저장되고 다음 경기부터 등록됩니다.'))return;
     try{
+      sessionStorage.setItem('refiq-return-mode',game.value);
       const {error}=await auth.signInWithOAuth({provider:'google',options:{redirectTo:site}});
       if(error)throw error
     }catch{info('로그인을 시작하지 못했습니다. 구글 인증 설정을 확인하세요.')}
@@ -2657,7 +2666,8 @@ function createLeague({available,preferred,speedLabel,play}){
       const {data}=await auth.getSession();await identify(data.session);
       if(callback){
         window.history.replaceState(null,'',location.pathname);
-        open('basic',1);
+        open(sessionStorage.getItem('refiq-return-mode')==='daily'?'daily':'basic',1);
+        sessionStorage.removeItem('refiq-return-mode');
         if(error||!data.session)info('로그인 미완료 · 같은 브라우저에서 다시 시도하세요.')
       }
     }).catch(()=>info('로그인 처리를 완료하지 못했습니다.'))
@@ -2665,6 +2675,11 @@ function createLeague({available,preferred,speedLabel,play}){
   let saving=null;
   function status(m,t){if(match===m)set('endRank',t+' · 전체 랭킹')}
   function start(k,v,mode,day){
+    if(k==='daily'&&(!auth||!uid||!nick)){
+      open('daily',1);
+      info(uid?'오늘의 도전은 닉네임을 저장한 후 참여할 수 있습니다.':'오늘의 도전은 구글 로그인이 필요합니다. 일반 경기와 순위 조회는 로그인 없이 가능합니다.');
+      return false;
+    }
     const m=match={k,v,uid,day};
     if(mode!=='match')return status(m,'연습 기록');
     if(!auth||!nick)return status(m,'기기 기록');
@@ -2678,6 +2693,14 @@ function createLeague({available,preferred,speedLabel,play}){
       }
     });
     status(m,'기록 확인 중')
+    if(k==='daily')return m.ticket.then(t=>{
+      if(m!==match)return false;
+      if(t===false||uid!==m.uid||!nick){
+        open('daily',1);info('참가 자격을 확인하지 못했습니다. 로그인 상태와 인터넷 연결을 확인하고 다시 시도하세요.');
+        return false;
+      }
+      return true;
+    });
   }
   function submit(rows,v){
     const task=save(rows,v);
@@ -2934,13 +2957,23 @@ function createLeague({available,preferred,speedLabel,play}){
     $('wave').querySelector('kbd').textContent='스페이스바';
     put('count',' / '+rounds.length);updateHint();
   }
-  function start(){
+  let checkingDaily=false;
+  async function start(){
+    if(checkingDaily)return;
     if(dailyRun)speed=1;
     dayNumber=Math.floor((Date.now()+9*3600000)/86400000);
+    activate();
+    if(dailyRun){
+      const previous=phase;
+      checkingDaily=true;
+      $('app').inert=true;
+      try{
+        if(!await league.start('daily',1,mode,dayNumber)||phase!==previous)return;
+      }finally{checkingDaily=false;$('app').inert=false}
+    }else league.start(subject,speed,mode,dayNumber);
     let seed=Math.imul(dayNumber,2654435761)>>>0;
     const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-    activate();rounds=Training.games(dailyRun?'daily':subject,dailyRun?random:undefined);index=0;rows=[];studyList=[];studyAt=-1;
-    league.start(dailyRun?'daily':subject,speed,mode,dayNumber);
+    rounds=Training.games(dailyRun?'daily':subject,dailyRun?random:undefined);index=0;rows=[];studyList=[];studyAt=-1;
     resolved.clear();played.clear();recordText='';begin(false);
   }
   function begin(retry=false){
@@ -3223,7 +3256,7 @@ function createLeague({available,preferred,speedLabel,play}){
   $('lesson').addEventListener('click',e=>{if(e.target===$('lesson'))closeLesson()});
   const known=['ArrowLeft','ArrowRight','Space','KeyA','KeyD','KeyW','Escape','KeyP','Enter'];
   window.addEventListener('keydown',e=>{
-    if($('league').open)return;
+    if(checkingDaily||$('league').open)return;
     if(e.metaKey||e.ctrlKey||e.altKey||!known.includes(e.code))return;
     if(lesson){if(e.code==='Escape')closeLesson();return}
     if(e.code==='Enter'&&document.activeElement?.matches('.credit a'))return;
