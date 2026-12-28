@@ -596,6 +596,14 @@ tr.current{color:var(--lime);background:#173d66}
     #inputs #wave{grid-column:3 / 5}
   }
 }
+
+/* The two full-match choices share the last row on compact displays. */
+#home .trainingGrid .primary{grid-column:1;font-size:clamp(12px,calc(var(--size)*.04),27px);gap:.3em}
+#dailyStart{--fill:linear-gradient(#ffd76a,#ffad35);--edge:#fff3b3;--depth:#d16c1c;color:#101b35;text-shadow:none;flex-direction:column;gap:.1em;line-height:1.15}
+#dailyStart small{font-size:.68em;letter-spacing:0}
+#league #rfDaily{font-size:clamp(14px,2vw,18px);padding:.8em .35em;color:#081731;background:var(--lime);line-height:1.35}
+@media(max-width:730px),(max-height:460px){#home .trainingGrid .primary svg{display:none}}
+@media(max-height:350px){#dailyStart small{display:none}}
 </style>
 </head>
 <body>
@@ -640,6 +648,7 @@ tr.current{color:var(--lime);background:#173d66}
       <button class="btn secondary" data-game="throw"><svg class="solid" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#ffb777" d="M1 4h7v3H5v5h3v5H4v-3H1zM16 4h7v10h-3v3h-4v-5h3V7h-3z"/><path fill="#fff" d="M9 1h6v2h2v5h-2v2H9V8H7V3h2z"/><path fill="#1a2852" d="M11 4h3v3h-3zM8 2h2v2H8zm7 0h2v2h-2zM8 7h2v2H8zm7 0h2v2h-2z"/><path fill="#542440" d="M8 11h8v6H8z"/><path fill="#ffbc7a" d="M9 13h6v5H9z"/><path fill="#ff4f26" d="M5 13h3v3h8v-3h3v6h-2v4H7v-4H5z"/><path fill="#ffeb3b" d="M5 13h3v2H5zm11 0h3v2h-3zM10 17h4v2h-4z"/></svg>스로인</button>
       <button class="btn secondary" data-game="corner"><svg class="solid" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#269951" d="M1 12h22v11H1z"/><path fill="#6ae55b" d="M1 12h22v8H1z"/><path fill="#fff" d="M4 2h2v16h16v2H4zM8 12h3v2H8zm3 2h2v3h-2z"/><path fill="#ff541e" d="M6 2h8v2h6v7h-6V9H6z"/><path fill="#ffeb28" d="M6 2h8v3H6zm8 5h6v4h-6z"/></svg>코너킥</button>
       <button class="btn primary" data-game="exam"><svg class="solid"><use href="#cup"/></svg>종합 부심 시험</button>
+      <button class="btn" id="dailyStart"><span>오늘의 도전</span><small>1일 1회</small></button>
     </div>
     <div class="footLinks"><button id="how"><svg><use href="#book"/></svg>게임 방법</button><button id="records"><svg><use href="#cup"/></svg>기록·랭킹</button></div>
   </div>
@@ -788,9 +797,9 @@ tr.current{color:var(--lime);background:#173d66}
   <div class="rfFilters"><select id="rfGame" aria-label="랭킹 종목"></select><select id="rfSpeed" aria-label="랭킹 배속"></select><select id="rfPeriod" aria-label="기간"><option value="week">이번 주</option><option value="month">이번 달</option><option value="all">역대</option><option value="today" disabled>오늘</option></select></div>
   <div class="rfAccount"><strong id="rfMine" aria-live="polite"></strong><button id="rfRefresh">새로고침</button></div>
   <table><thead><tr><th>순위</th><th>닉네임</th><th>점수</th><th>성공률</th><th>오차</th></tr></thead><tbody id="rfList"></tbody></table>
-  <button id="rfDaily">오늘의 도전 시작 · 기본 1배</button>
-  <p>한국 시간 기준 · 매일 같은 문제로 도전합니다. 이번 주는 월요일부터 집계합니다. 상위 30명과 내 최고 기록을 표시하며 동점은 성공 횟수, 평균 위치 오차 순입니다.</p>
-  <details><summary>로그인과 기록 공개 안내</summary><p>로그인은 선택입니다. 구글 계정 정보는 Supabase 인증에 쓰이며 순위표에는 닉네임과 경기 기록만 공개됩니다. 닉네임을 저장한 뒤 시작한 실전 단일 배속 경기만 자동 등록합니다. 재도전 점수는 제외합니다. 로그아웃 후에도 기존 기록은 남습니다.</p></details>
+  <button id="rfDaily">선택한 종목 시작</button>
+  <p>오늘의 도전은 한국 시간 자정에 바뀌는 종합 10문제입니다. 로그인 후 닉네임을 설정한 계정의 첫 완주만 등록되며 이후에는 연습할 수 있습니다. 일반 종목은 개인 최고점으로 경쟁합니다. 이번 주는 월요일부터 집계합니다. 상위 30명과 내 최고 기록을 표시하며 동점은 성공 횟수, 평균 위치 오차 순입니다.</p>
+  <details><summary>로그인과 기록 공개 안내</summary><p>로그인은 선택입니다. 구글 계정 정보는 Supabase 인증에 쓰이며 순위표에는 닉네임과 경기 기록만 공개됩니다. 닉네임을 저장한 뒤 시작한 실전 단일 배속 경기만 자동 등록합니다. 오늘의 도전은 매일 첫 완주만 인정합니다. 재도전 점수는 제외합니다. 로그아웃 후에도 기존 기록은 남습니다.</p></details>
 </dialog>
 <script>/* Positions use metres from the halfway line towards the right goal.
    Player x is the projected goal-side edge of playable body parts.
@@ -969,8 +978,9 @@ const Training=(({clamp,mix,norm,round1,Rules,track,schedule,shuffle})=>{
   const labels={position:'위치 선정',basic:'오프사이드 · 기본',deep:'오프사이드 · 심화',master:'오프사이드 · 마스터',throw:'스로인',corner:'코너킥',exam:'종합 부심 시험'};
   const calls={none:'경기 계속',off:'오프사이드',left:'왼쪽 스로인',right:'오른쪽 스로인',gk:'골킥',ck:'코너킥',goal:'득점',track:'위치 선정'};
   
-  const order=a=>shuffle(a,Math.random);
-  const rng=(a,b)=>mix(a,b,Math.random()),pick=a=>a[Math.floor(rng(0,a.length))];
+  let random=()=>Math.random();
+  const order=a=>shuffle(a,random);
+  const rng=(a,b)=>mix(a,b,random()),pick=a=>a[Math.floor(rng(0,a.length))];
   const rate=(v,start=0.25,fall=5)=>clamp(1-Math.max(0,v-start)/fall,0,1);
   function side(i){return (i>=5&&i<=9)||i>=16?1:0}
   function frame(list,b,corner=false){
@@ -1052,7 +1062,7 @@ const Training=(({clamp,mix,norm,round1,Rules,track,schedule,shuffle})=>{
     return ruleFor({...g,at,group:'basic',focus:g.pass,topic:'패스 순간',area:'offside'});
   }
   function deep(kind){
-    const p=rng(3.3,4.65),flip=Math.random()<.5;
+    const p=rng(3.3,4.65),flip=random()<.5;
     const rebound=['post','bar','keeperSave','lineSave'].includes(kind);
     const block=['screen','duel','attempt'].includes(kind);
     const played=['backpass','head','clear'].includes(kind);
@@ -1063,7 +1073,7 @@ const Training=(({clamp,mix,norm,round1,Rules,track,schedule,shuffle})=>{
     let touch=after+(rebound ? .51:.54),contact=played?'play':rebound?'save':'deflection';
     let mid=6,mx=l,my=24,mz=0,rx=l+shift,ry=34,px=l-12,py=15;
     let targetX=l+5,targetY=32,method='deflect',release=after;
-    if(kind==='stretch'&&Math.random()<.33)rx=l-shift;
+    if(kind==='stretch'&&random()<.33)rx=l-shift;
     let title='수비 사이로',detail='',reason='',cue='',note='',involved=true;
     const labels={
       clear:['걷어내기','수비수는 공을 보며 자세를 잡고 걷어냈습니다. 실수해도 의도적인 플레이입니다.','공을 통제해 걷어낼 기회가 있었습니다.'],
@@ -1091,7 +1101,7 @@ const Training=(({clamp,mix,norm,round1,Rules,track,schedule,shuffle})=>{
       method=mid===9?'save':mid===5?'deflect':'post';
       contact=mid<0?'rebound':'save';
       if(mid===5){paths[9]=[[0,44,29],[p,43,28],[touch,45,30]];rx=45+shift;ry=40}
-      if(mid!==5&&Math.random()<(mid<0 ? .46:.18))rx=l-shift;
+      if(mid!==5&&random()<(mid<0 ? .46:.18))rx=l-shift;
       targetX=kind==='lineSave'?46:Math.min(rx+8.8,43);targetY=36;
       note=mid===9?'골키퍼가 슈팅에 몸을 날립니다':mid===5?'수비수가 골문 앞을 지킵니다':'골문을 향한 슈팅';
     }
@@ -1133,7 +1143,7 @@ const Training=(({clamp,mix,norm,round1,Rules,track,schedule,shuffle})=>{
     return ruleFor(play({group:'deep',area:'offside',kind,pass:p,touch,focus:p,contact,involved,name:title,topic:rebound||kind==='screen'?'슈팅 순간':'패스 순간',cue,detail,reason,note,impact:after,challenge:block},nodes,paths,flip));
   }
   function master(kind){
-    const flip=Math.random()<.5,second=['second','throwPass'].includes(kind);
+    const flip=random()<.5,second=['second','throwPass'].includes(kind);
     const goal=['goalKick','second','toss','punt'].includes(kind);
     const throwIn=['throwIn','throwPass'].includes(kind);
     const free=['free','indirect'].includes(kind);
@@ -1143,7 +1153,7 @@ const Training=(({clamp,mix,norm,round1,Rules,track,schedule,shuffle})=>{
     const sx=goal?(kind==='toss'?-37:kind==='punt'?-39:-47.5):throwIn?l-12:center?-13:free?l-18:15;
     const sy=goal?32:throwIn?68.65:free?22:30;
     const px=second?l-8:sx,py=second?(goal?36:53):sy;
-    const behind=free?Math.random()<.5:kind==='toss'||kind==='punt'?Math.random()<.35:false;
+    const behind=free?random()<.5:kind==='toss'||kind==='punt'?random()<.35:false;
     const rx=kind==='home'?-1.6:kind==='half'?0:kind==='exit'?32:l+(behind?-1:1)*rng(1.4,3.25);
     const ry=throwIn?44:34;
     const ty=ry+3;
@@ -1192,10 +1202,10 @@ const Training=(({clamp,mix,norm,round1,Rules,track,schedule,shuffle})=>{
   }
   // Build a complete, deterministic attack in motion time. The live round
   // scheduler fits this and any extra exchanges into 20 unpaused seconds.
-  function position(set,through=false,tryCutback=Math.random()<.5){
+  function position(set,through=false,tryCutback=random()<.5){
     const ending=['gk','ck','counter'][set],counter=set===2,ck=set===1;
     const cutback=!!tryCutback&&!counter;
-    const flip=Math.random()<.5,s=rng(-1.25,1.25),lane=rng(45,49);
+    const flip=random()<.5,s=rng(-1.25,1.25),lane=rng(45,49);
     const pass=rng(1.45,1.9),back=rng(4,4.45),recv=back+1.05;
     const shot=rng(15.85,16.2),take=rng(9.0,9.5),cross=18.05;
     const base=counter?24:26;
@@ -1475,7 +1485,7 @@ const Training=(({clamp,mix,norm,round1,Rules,track,schedule,shuffle})=>{
   }
   function throwGame(code,through=false){
     const curved=code.startsWith('back')||code==='edgeAir',stop=code==='edgeA',trap=code==='edgeB';
-    const blue=stop||(!trap&&(code.endsWith('B')||code==='edgeAir'&&Math.random()<.5));
+    const blue=stop||(!trap&&(code.endsWith('B')||code==='edgeAir'&&random()<.5));
     const inside=code.startsWith('edge'),air=code.toLowerCase().includes('air'),back=code.startsWith('back');
     const x=through?rng(33,40):curved?rng(31,38):rng(26,37),dir=curved?-1:pick([-1,1]);
     const y0=curved?65.9:63.4,pass=rng(1.1,1.65),land=pass+.91,recv=pass+(through?2.58:.65);
@@ -1535,7 +1545,7 @@ const Training=(({clamp,mix,norm,round1,Rules,track,schedule,shuffle})=>{
     return g;
   }
   function corner(kind){
-    const k=rng(1.65,2.2),flip=Math.random()<.5;
+    const k=rng(1.65,2.2),flip=random()<.5;
     const short=kind==='short'||kind==='cut';
     const p=k+(short?rng(1.9,2.1):rng(2.28,2.43));
     const touch=p+(short ? .77:kind==='wide' ? .53:kind==='clear' ? .83:kind==='build' ? .65:.76);
@@ -1606,7 +1616,7 @@ const Training=(({clamp,mix,norm,round1,Rules,track,schedule,shuffle})=>{
     if(kind==='edge')g.detail=g.reason='골키퍼가 쳐낸 공을 파랑 4번이 골라인 위에서 걷어냈습니다. 공 전체가 선을 넘지 않았습니다.';
     return g;
   }
-  function games(key,seeded){
+  function games(key,seeded=()=>Math.random()){
     const positionSet=()=>{
       const space=pick([0,0,1,1,-1]);
       return order([0,1,2]).map(i=>position(i,space===i));
@@ -1616,6 +1626,15 @@ const Training=(({clamp,mix,norm,round1,Rules,track,schedule,shuffle})=>{
     const thr=()=>order(['edgeA','edgeB','edgeAir','outA','outB','airA','airB','backA','backB',pick(['outA','outB'])]).map((k,i)=>throwGame(k,i===2||i===7));
     const c=()=>order([pick(['clear','build']),pick(['short','short','cut']),'save',pick(['curl','wide']),pick(['goal','edge'])]).map(corner);
     switch(key){
+      case 'daily':{
+        // Only synchronous scenario generation uses the shared date seed.
+        const previous=random;
+        random=seeded;
+        try{
+          return order([positionSet()[0],...shuffle(schedule(random),random).slice(0,2).map(basic),
+            ...d().slice(0,2),...m().slice(0,2),...thr().slice(0,2),c()[0]]);
+        }finally{random=previous}
+      }
       case 'position':return positionSet();
       case 'basic':return schedule(seeded).map(basic);
       case 'deep':return d();
@@ -2517,7 +2536,7 @@ ${m}`}var E=class extends Error{constructor({message:e,code:t,cause:r,name:s}){v
 const rankConfig={url:"https://zypehiiqsthggojaogrc.supabase.co",key:"sb_publishable_gyNZQyLVXzyhR5XvJLgpSQ_BTBN6cpm"};
 
 ;
-function createLeague({available,preferred,speedLabel,daily}){
+function createLeague({available,preferred,speedLabel,play}){
   const $=id=>document.getElementById(id),dialog=$('league'),game=$('rfGame'),pace=$('rfSpeed'),period=$('rfPeriod');
   const set=(id,t)=>$(id).textContent=t;
   const labels={...Training.labels,daily:'오늘의 도전'};
@@ -2561,17 +2580,23 @@ function createLeague({available,preferred,speedLabel,daily}){
     }
     if(dialog.open)board();
   }
+  function caption(done=false){
+    const k=game.value;
+    set('rfDaily',k==='daily'?(done?'오늘의 도전 연습 · 기록 유지':'오늘의 도전 시작 · 종합 10문제 · 1배'):labels[k]+' 시작 · 실전 '+speedLabel(+pace.value));
+  }
   async function board(){
+    caption();
     const request=++version,kind=game.value;
     $('rfList').replaceChildren();
     const status=t=>set('rfMine',t);
     if(!auth){status('온라인 랭킹 준비 중');return}
     status('순위 조회 중…');
     try{
-      const b=await rpc('board',{p_game:kind,p_speed:+pace.value*4,p_period:period.value});
+      const b=await rpc('board',{p_game:kind==='daily'?'daily2':kind,p_speed:+pace.value*4,p_period:period.value});
       if(request!==version)return;
       const n=kind==='exam'?20:kind==='corner'?5:kind==='position'?3:10;
       const mine=b.list.find(r=>r.mine);
+      caption(!!mine);
       status(!b.count?'아직 등록된 기록이 없습니다':mine?'내 순위 '+mine.place+' / '+b.count+'명 · '+mine.attempts+'경기':'참가자 '+b.count+'명');
       for(const r of b.list){
         const tr=document.createElement('tr');if(r.mine)tr.className='current';
@@ -2587,6 +2612,7 @@ function createLeague({available,preferred,speedLabel,daily}){
     period.disabled=day;
     if(day)period.value='today';else if(period.value==='today')period.value='week';
     const values=day?[1]:available(game.value);
+    pace.disabled=day;
     pace.replaceChildren(...values.map(s=>new Option(speedLabel(s),s)));
     pace.value=values.includes(v)?v:day?1:preferred(game.value);
     board()
@@ -2596,7 +2622,7 @@ function createLeague({available,preferred,speedLabel,daily}){
   }
   $('rankClose').onclick=()=>dialog.close();
   game.onchange=()=>filters();period.onchange=pace.onchange=$('rfRefresh').onclick=board;
-  $('rfDaily').onclick=()=>{dialog.close();daily()};
+  $('rfDaily').onclick=()=>{dialog.close();play(game.value,+pace.value)};
   $('rfEdit').onclick=()=>{$('rfForm').hidden=false;$('rfName').focus()};
   $('rfForm').onsubmit=async e=>{
     e.preventDefault();
@@ -2636,23 +2662,39 @@ function createLeague({available,preferred,speedLabel,daily}){
       }
     }).catch(()=>info('로그인 처리를 완료하지 못했습니다.'))
   }catch{info('이 브라우저에서 로그인할 수 없습니다.')}
+  let saving=null;
   function status(m,t){if(match===m)set('endRank',t+' · 전체 랭킹')}
-  function start(k,v,mode){
-    const m=match={k,v,uid};
+  function start(k,v,mode,day){
+    const m=match={k,v,uid,day};
     if(mode!=='match')return status(m,'연습 기록');
     if(!auth||!nick)return status(m,'기기 기록');
-    m.ticket=rpc('begin',{p_game:k,p_speed:v*4},uid).catch(()=>null);
+    // A new ticket replaces the previous one, so let any pending finish commit first.
+    const issue=()=>rpc('begin',{p_game:k==='daily'?'daily2':k,p_speed:v*4},m.uid);
+    m.ticket=(saving?saving.then(issue):issue()).catch(()=>false);
+    m.ticket.then(t=>{
+      if(t===null&&k==='daily'){
+        status(m,'연습 · 오늘 첫 기록 유지');
+        if(match===m&&$('app').dataset.screen==='ready')set('order',$('order').textContent.replace('오늘의 도전','오늘의 도전 연습'));
+      }
+    });
     status(m,'기록 확인 중')
   }
-  async function submit(rows,v){
+  function submit(rows,v){
+    const task=save(rows,v);
+    saving=task;
+    task.finally(()=>{if(saving===task)saving=null});
+    return task;
+  }
+  async function save(rows,v){
     const m=match;if(!m)return;
     if(v!==m.v)return status(m,'배속 변경으로 제외');
     if(!m.ticket)return;
-    const list=rows.map(({area,right,diff,parts})=>({area,right,diff,parts}));
+    const list=rows.map(({area,right,diff,parts,group})=>({area,right,diff,parts,group,day:m.day}));
     try{
-      const ticket=await m.ticket;if(!ticket)throw Error();
+      const ticket=await m.ticket;if(ticket===null&&m.k==='daily')return status(m,'연습 · 오늘 첫 기록 유지');if(!ticket)throw Error();
       const score=await rpc('submit',{p_ticket:ticket,p_rows:list},m.uid);
-      status(m,'등록 완료 '+score+'점')
+      status(m,score===null?'오늘 첫 기록 유지':'등록 완료 '+score+'점');
+      if(dialog.open)board()
     }catch{status(m,'등록 실패 · 기기 기록 유지')}
   }
   return {open,start,submit,results(){open(match.k,match.v)}}
@@ -2742,10 +2784,11 @@ function createLeague({available,preferred,speedLabel,daily}){
     const v=Number(storage.read(keyForSpeed(k)));
     return available(k).includes(v)?v:available(k)[0];
   };
-  let dailyRun=false;
-  const league=createLeague({available,preferred,speedLabel:v=>speedLabel(v),daily(){
-    subject='basic';mode='match';speed=1;dailyRun=true;start()
+  let dailyRun=false,dayNumber=0;
+  const league=createLeague({available,preferred,speedLabel:v=>speedLabel(v),play(k,v){
+    dailyRun=k==='daily';subject=dailyRun?'exam':k;mode='match';speed=dailyRun?1:v;start()
   }});
+  listen('dailyStart',()=>{dailyRun=true;subject='exam';mode='match';speed=1;start()});
   listen('openRank',()=>league.open($('recordGame').value));
   listen('endRank',league.results);
   const pace=()=>subject==='exam'&&slow(game?.area)?speed*.5:speed;
@@ -2796,7 +2839,7 @@ function createLeague({available,preferred,speedLabel,daily}){
       btn.setAttribute('aria-pressed',+btn.dataset.speed===speed);
     }
     put('liveMode',modeLabel(mode)+' · '+speedLabel(pace()));
-    put('best',high(mode,speed)+'점');
+    put('best',dailyRun?'첫 경기만 반영':high(mode,speed)+'점');
     put('speedNote',dailyRun?'오늘의 도전은 실전 1배로 고정됩니다.':retrying?'재도전과 복습은 최초 점수에 반영되지 않습니다.':'여러 속도로 진행한 경기는 혼합 기록에 저장됩니다.');
   }
   for(const el of document.querySelectorAll('.speeds')){
@@ -2846,7 +2889,7 @@ function createLeague({available,preferred,speedLabel,daily}){
     document.activeElement?.blur?.();
     mixer.setPhase(menu?'home':phase);
   }
-  function home(){layers('home');controls();updateSound()}
+  function home(){dailyRun=false;mode=storage.read('mode')==='practice'?'practice':'match';layers('home');controls();updateSound()}
   function helpTab(basic){
     show('basicText',basic);show('gradingText',!basic);
     $('basic').classList.toggle('selected',basic);$('grading').classList.toggle('selected',!basic);
@@ -2893,10 +2936,11 @@ function createLeague({available,preferred,speedLabel,daily}){
   }
   function start(){
     if(dailyRun)speed=1;
-    let seed=Math.floor((Date.now()+9*3600000)/86400000);
+    dayNumber=Math.floor((Date.now()+9*3600000)/86400000);
+    let seed=Math.imul(dayNumber,2654435761)>>>0;
     const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-    activate();rounds=Training.games(subject,dailyRun?random:undefined);index=0;rows=[];studyList=[];studyAt=-1;
-    league.start(dailyRun?'daily':subject,speed,mode);
+    activate();rounds=Training.games(dailyRun?'daily':subject,dailyRun?random:undefined);index=0;rows=[];studyList=[];studyAt=-1;
+    league.start(dailyRun?'daily':subject,speed,mode,dayNumber);
     resolved.clear();played.clear();recordText='';begin(false);
   }
   function begin(retry=false){
@@ -2905,7 +2949,7 @@ function createLeague({available,preferred,speedLabel,daily}){
     if(game.area==='position')game=Training.positionSession(game,pace());
     ref={x:game.at(0).line.x,v:0};
     history=[{t:0,...ref,target:ref.x}];layers('ready');controls();prepare();
-    const status=studyAt>=0?'오답 복습':retry?'재도전':'라운드';
+    const status=studyAt>=0?'오답 복습':retry?'재도전':dailyRun?'오늘의 도전':'라운드';
     put('order',status+' '+pad(index+1)+' / '+rounds.length+'  ·  '+Training.labels[game.group]);put('pattern',game.name);
     put('stageName',status);
     put('round',pad(index+1));put('score',rows.length?Training.summary(rows).score:0);
@@ -2993,7 +3037,7 @@ function createLeague({available,preferred,speedLabel,daily}){
   function judge(){
     result=Training.assess(game,history,passRef??ref.x,action,flagTime,reaction);
     if(!retrying){
-      rows.push(Object.freeze(result));
+      rows.push(Object.freeze({...result,group:game.group}));
       if(rows.length===rounds.length)saveMatch();
     }else if(result.right)resolved.add(index);
     review();
@@ -3069,6 +3113,14 @@ function createLeague({available,preferred,speedLabel,daily}){
   function saveMatch(){
     const v=recordSpeed(),s=Training.summary(rows),old=high(mode,v);
     league.submit(rows,v);
+    if(dailyRun){
+      const lastDaily=storage.read('daily-composite-day');
+      if(lastDaily!==String(dayNumber)){
+        storage.save('daily-composite-day',String(dayNumber));storage.save('daily-composite-score',s.score)
+      }
+      recordText='오늘 이 기기의 첫 점수 '+storage.read('daily-composite-score')+'점';
+      return
+    }
     const best=Math.max(old,s.score),saved=storage.save(recordKey(mode,v),best);
     recordText=(saved?(s.score>old?'최고 기록 달성!  ':'최고 기록  '):'이번 세션 최고  ')+best+'점';
   }
