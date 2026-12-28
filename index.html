@@ -604,6 +604,36 @@ tr.current{color:var(--lime);background:#173d66}
 #league #rfDaily{font-size:clamp(14px,2vw,18px);padding:.8em .35em;color:#081731;background:var(--lime);line-height:1.35}
 @media(max-width:730px),(max-height:460px){#home .trainingGrid .primary svg{display:none}}
 @media(max-height:350px){#dailyStart small{display:none}}
+
+.homeChoices{display:grid;gap:calc(var(--size)*.027);width:78%;margin-top:calc(var(--size)*.057)}
+.homeChoices .btn,#home #dailyStart{width:100%;height:calc(var(--size)*.146);min-height:36px;flex-direction:row;gap:.55em;font-size:clamp(15px,calc(var(--size)*.048),29px)}
+.homeChoices svg{width:1.15em;height:1.15em}
+#training{margin:auto;--size:440px;width:min(530px,92vw);color:white}
+#training::backdrop{background:#010820cf}
+#training .modes{margin:16px 0 10px}
+#training .trainingGrid{width:100%;gap:12px;margin:16px auto 4px}
+#training .trainingGrid button{height:54px;font-size:clamp(13px,3.8vw,18px);gap:.4em}
+.rule{font:600 14px/1.5 system-ui,sans-serif;color:#9fceff;background:#071831;padding:9px 12px;border-radius:6px;word-break:keep-all}
+.rule::before{content:"";display:inline-block;width:.7em;height:.7em;background:#58abff;border-radius:50%;margin-right:.55em}
+.rule[data-color=green]{color:#bbffbf}.rule[data-color=green]::before{background:#66ed89}
+.rule[data-color=yellow]{color:#ffe498}.rule[data-color=yellow]::before{background:#ffca45}
+#league #rfDaily:disabled{cursor:default}
+@media(orientation:portrait){
+  .homeChoices{width:min(80vw,42dvh);gap:1.2dvh;margin-top:2.4dvh}
+  .homeChoices .btn,#home #dailyStart{height:7.1dvh;font-size:clamp(16px,2.4dvh,23px)}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .homeChoices{width:88%;gap:1.7dvh;margin-top:4dvh}
+  .homeChoices .btn,#home #dailyStart{height:12.3dvh;font-size:clamp(14px,4.2dvh,20px);min-height:32px}
+  #training{padding:12px 22px}#training .heading{height:30px}
+  #training .trainingGrid{gap:8px;margin-top:10px}#training .trainingGrid button{height:11dvh;min-height:31px;font-size:15px}
+  #training .modes{margin:8px 0}.rule{font-size:12px;padding:5px 8px}
+  .setupPanel{gap:1.4dvh}
+}
+
+#league .rfFilters{grid-template-columns:2fr 1fr}
+#league #archive select{width:100%;margin-bottom:8px}
+#league #rfRule{margin-top:12px}
 </style>
 </head>
 <body>
@@ -642,15 +672,12 @@ tr.current{color:var(--lime);background:#173d66}
       <use href="#letters" fill="url(#ice)"/><use href="#iq" fill="url(#acid)"/>
     </g></svg></h1>
     <div class="subtitle"><i></i>축구 부심 판정 훈련<i></i></div>
-    <div class="trainingGrid">
-      <button class="btn secondary" data-game="position"><svg class="solid" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#219953" d="M3 9h18v4h2v9H1v-9h2z"/><path fill="#6ee45e" d="M3 9h18v5h1v5H2v-5h1z"/><path fill="#ebffff" d="M4 11h16v2H6v4h14v2H4z"/><path fill="#fb501e" d="M8 1h8v2h2v9h-2v2h-2v2h-4v-2H8v-2H6V3h2z"/><path fill="#ffce27" d="M8 3h8v7h-2v2h-4v-2H8z"/><path fill="#fff" d="M10 5h4v4h-4z"/></svg>위치 선정</button>
-      <button class="btn secondary" data-game="offside"><svg class="solid" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#ebfaff" d="M3 2h2v20H3z"/><path fill="#9ab9eb" d="M3 17h2v5H3z"/><path fill="#ffeb26" d="M5 2h16v14H5z"/><path fill="#ff541e" d="M5 2h8v7H5zm8 7h8v7h-8z"/><path fill="#fff779" d="M13 2h8v2h-8z"/></svg>오프사이드</button>
-      <button class="btn secondary" data-game="throw"><svg class="solid" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#ffb777" d="M1 4h7v3H5v5h3v5H4v-3H1zM16 4h7v10h-3v3h-4v-5h3V7h-3z"/><path fill="#fff" d="M9 1h6v2h2v5h-2v2H9V8H7V3h2z"/><path fill="#1a2852" d="M11 4h3v3h-3zM8 2h2v2H8zm7 0h2v2h-2zM8 7h2v2H8zm7 0h2v2h-2z"/><path fill="#542440" d="M8 11h8v6H8z"/><path fill="#ffbc7a" d="M9 13h6v5H9z"/><path fill="#ff4f26" d="M5 13h3v3h8v-3h3v6h-2v4H7v-4H5z"/><path fill="#ffeb3b" d="M5 13h3v2H5zm11 0h3v2h-3zM10 17h4v2h-4z"/></svg>스로인</button>
-      <button class="btn secondary" data-game="corner"><svg class="solid" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#269951" d="M1 12h22v11H1z"/><path fill="#6ae55b" d="M1 12h22v8H1z"/><path fill="#fff" d="M4 2h2v16h16v2H4zM8 12h3v2H8zm3 2h2v3h-2z"/><path fill="#ff541e" d="M6 2h8v2h6v7h-6V9H6z"/><path fill="#ffeb28" d="M6 2h8v3H6zm8 5h6v4h-6z"/></svg>코너킥</button>
-      <button class="btn primary" data-game="exam"><svg class="solid"><use href="#cup"/></svg>종합 부심 시험</button>
-      <button class="btn" id="dailyStart"><span>오늘의 도전</span><small>1일 1회</small></button>
+    <div class="homeChoices">
+      <button class="btn primary" id="trainOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5h16v2h2v4h2v9h-5v-2h-2v-2H7v2H5v2H0v-9h2V7h2z"/><path fill="#caff29" d="M5 8h2v2h2v2H7v2H5v-2H3v-2h2zm10 3h2v2h-2zm3-3h2v2h-2z"/></svg>훈련 시작</button>
+      <button class="btn" id="dailyStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#d52f0c" d="M10 1h4v3h3v4h3v4h2v7h-3v3H6v-2H3v-9h3V7h2v4h2z"/><path fill="#fff94f" d="M12 9h2v4h3v6h-3v3h-4v-2H8v-5h2v-2h2z"/></svg>오늘의 도전</button>
+      <button class="btn secondary" id="rankOpen"><svg class="solid"><use href="#cup"/></svg>전체 랭킹</button>
     </div>
-    <div class="footLinks"><button id="how"><svg><use href="#book"/></svg>게임 방법</button><button id="records"><svg><use href="#cup"/></svg>기록·랭킹</button></div>
+    <div class="footLinks"><button id="how"><svg><use href="#book"/></svg>게임 방법</button><button id="records"><svg><use href="#cup"/></svg>내 기록</button></div>
   </div>
   <footer class="credit">
     <a href="https://www.instagram.com/ym__kim12/" target="_blank" rel="noopener noreferrer" aria-label="기획·제작 ym__kim12 인스타그램 프로필 새 탭에서 열기">
@@ -669,16 +696,17 @@ tr.current{color:var(--lime);background:#173d66}
   <div class="panel setupPanel">
     <div class="heading"><h2 id="setupTitle"></h2><button class="tool" id="closeSetup" aria-label="닫기"><svg><use href="#close"/></svg></button></div>
     <div class="modes" id="levels"><button data-level="basic">기본</button><button data-level="deep">심화</button><button data-level="master">마스터</button></div>
+    <div class="rule" id="setupRule"></div>
     <div id="brief"><b id="length"></b><p id="description"></p></div>
-    <div class="settings">
+    <div class="settings" id="freeSettings">
       <div class="modes" role="group" aria-label="경기 모드">
-        <button title="판정 후 기준선 표시" id="real" data-mode="match"><i></i>실전 모드</button>
-        <button title="경기 중에도 기준선 표시" id="practice" data-mode="practice"><i></i>연습 모드</button>
+        <button title="판정 후 기준선 표시" id="real" data-mode="match"><i></i>기준선 끄기</button>
+        <button title="경기 중에도 기준선 표시" id="practice" data-mode="practice"><i></i>기준선 켜기</button>
       </div>
       <div id="homeSpeed" class="speeds" role="group" aria-label="경기 속도"></div>
     </div>
     
-    <div class="setupBottom"><div>선택 조건 최고 기록<b id="best">0점</b></div><button class="btn primary" id="start"><svg><use href="#play"/></svg>경기 시작</button></div>
+    <div class="setupBottom"><div>이 기기 최고 기록<b id="best">0점</b></div><button class="btn primary" id="start"><svg><use href="#play"/></svg>경기 시작</button></div>
   </div>
 </section>
 <section class="overlay" id="lesson" hidden role="dialog" aria-modal="true" aria-labelledby="lessonTitle">
@@ -736,9 +764,9 @@ tr.current{color:var(--lime);background:#173d66}
   <button id="stop" class="tool" hidden aria-label="일시정지"><svg><use href="#pause"/></svg></button>
 </div>
 <section class="overlay" id="leaders" hidden role="dialog" aria-modal="true" aria-labelledby="leadersTitle">
-  <div class="panel recordsPanel"><div class="heading"><h2 id="leadersTitle">최고 기록</h2><button class="tool" id="closeRecords" aria-label="기록표 닫기"><svg><use href="#close"/></svg></button></div>
+  <div class="panel recordsPanel"><div class="heading"><h2 id="leadersTitle">내 기록</h2><button class="tool" id="closeRecords" aria-label="기록표 닫기"><svg><use href="#close"/></svg></button></div>
   <button id="openRank" class="mini">🏆 전체 랭킹 · 구글 로그인</button>
-  <select id="recordGame" aria-label="기록 종목"></select><table><thead><tr><th>경기 속도</th><th>실전 모드</th><th>연습 모드</th></tr></thead><tbody id="rankRows"></tbody></table>
+  <select id="recordGame" aria-label="기록 종목"></select><table><thead><tr><th>경기 속도</th><th>기준선 끄기</th><th>기준선 켜기</th></tr></thead><tbody id="rankRows"></tbody></table>
   <p>경기 도중 속도를 바꾼 경우 혼합으로 기록합니다. 재도전과 복습은 최초 점수에 영향을 주지 않습니다.</p></div>
 </section>
 <section class="overlay" id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="guideTitle">
@@ -788,18 +816,32 @@ tr.current{color:var(--lime);background:#173d66}
   </div>
 </section>
 </main>
+<dialog id="training" class="panel" aria-labelledby="trainingTitle">
+  <div class="heading"><h2 id="trainingTitle">훈련 시작</h2><button id="closeTraining" class="tool" aria-label="닫기">✕</button></div>
+  <div class="modes"><button id="freeTab" aria-pressed="true">일반 훈련</button><button id="rankTab" aria-pressed="false">공식 랭킹전</button></div>
+  <div id="trainRule" class="rule"></div>
+    <div class="trainingGrid">
+      <button class="btn secondary" data-game="position"><svg class="solid" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#219953" d="M3 9h18v4h2v9H1v-9h2z"/><path fill="#6ee45e" d="M3 9h18v5h1v5H2v-5h1z"/><path fill="#ebffff" d="M4 11h16v2H6v4h14v2H4z"/><path fill="#fb501e" d="M8 1h8v2h2v9h-2v2h-2v2h-4v-2H8v-2H6V3h2z"/><path fill="#ffce27" d="M8 3h8v7h-2v2h-4v-2H8z"/><path fill="#fff" d="M10 5h4v4h-4z"/></svg>위치 선정</button>
+      <button class="btn secondary" data-game="offside"><svg class="solid" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#ebfaff" d="M3 2h2v20H3z"/><path fill="#9ab9eb" d="M3 17h2v5H3z"/><path fill="#ffeb26" d="M5 2h16v14H5z"/><path fill="#ff541e" d="M5 2h8v7H5zm8 7h8v7h-8z"/><path fill="#fff779" d="M13 2h8v2h-8z"/></svg>오프사이드</button>
+      <button class="btn secondary" data-game="throw"><svg class="solid" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#ffb777" d="M1 4h7v3H5v5h3v5H4v-3H1zM16 4h7v10h-3v3h-4v-5h3V7h-3z"/><path fill="#fff" d="M9 1h6v2h2v5h-2v2H9V8H7V3h2z"/><path fill="#1a2852" d="M11 4h3v3h-3zM8 2h2v2H8zm7 0h2v2h-2zM8 7h2v2H8zm7 0h2v2h-2z"/><path fill="#542440" d="M8 11h8v6H8z"/><path fill="#ffbc7a" d="M9 13h6v5H9z"/><path fill="#ff4f26" d="M5 13h3v3h8v-3h3v6h-2v4H7v-4H5z"/><path fill="#ffeb3b" d="M5 13h3v2H5zm11 0h3v2h-3zM10 17h4v2h-4z"/></svg>스로인</button>
+      <button class="btn secondary" data-game="corner"><svg class="solid" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#269951" d="M1 12h22v11H1z"/><path fill="#6ae55b" d="M1 12h22v8H1z"/><path fill="#fff" d="M4 2h2v16h16v2H4zM8 12h3v2H8zm3 2h2v3h-2z"/><path fill="#ff541e" d="M6 2h8v2h6v7h-6V9H6z"/><path fill="#ffeb28" d="M6 2h8v3H6zm8 5h6v4h-6z"/></svg>코너킥</button>
+      <button class="btn primary" data-game="exam"><svg class="solid"><use href="#cup"/></svg>종합 부심 시험</button>
+    </div>
+</dialog>
 <dialog id="league" aria-labelledby="rankTitle">
   <div class="heading"><h2 id="rankTitle">전체 랭킹</h2><button id="rankClose" class="tool" aria-label="랭킹 닫기">✕</button></div>
   <div class="rfAccount"><strong id="rfUser">게스트</strong><button id="rfLogin">구글 로그인</button><button id="rfEdit" hidden>닉네임 변경</button><button id="rfLogout" hidden>로그아웃</button></div>
   <p id="rfInfo" role="status"></p>
   <a href="https://refiq-korea.github.io/refiq/privacy.html" target="_blank" rel="noopener noreferrer" style="color:#caff29;font-size:14px">개인정보처리방침 · 계정 삭제 안내</a>
   <form id="rfForm" hidden><label>공개 닉네임 <input id="rfName" autocomplete="off" minlength="2" maxlength="12" required placeholder="한글·영문·숫자·_"></label><button>저장</button></form>
-  <div class="rfFilters"><select id="rfGame" aria-label="랭킹 종목"></select><select id="rfSpeed" aria-label="랭킹 배속"></select><select id="rfPeriod" aria-label="기간"><option value="week">이번 주</option><option value="month">이번 달</option><option value="all">역대</option><option value="today" disabled>오늘</option></select></div>
+  <div class="rfFilters"><select id="rfGame" aria-label="랭킹 종목"></select><select id="rfPeriod" aria-label="기간"><option value="week">이번 주</option><option value="month">이번 달</option><option value="all">역대</option><option value="today" disabled>오늘</option></select></div>
+  <details id="archive"><summary>이전 기록 · 배속별 조회</summary><select id="rfSpeed" aria-label="이전 기록 배속"></select></details>
   <div class="rfAccount"><strong id="rfMine" aria-live="polite"></strong><button id="rfRefresh">새로고침</button></div>
   <table><thead><tr><th>순위</th><th>닉네임</th><th>점수</th><th>성공률</th><th>오차</th></tr></thead><tbody id="rfList"></tbody></table>
+  <div class="rule" id="rfRule" aria-live="polite"></div>
   <button id="rfDaily">선택한 종목 시작</button>
-  <p>오늘의 도전은 한국 시간 자정에 바뀌는 종합 10문제입니다. 로그인 후 닉네임을 설정한 계정의 첫 완주만 등록되며 이후에는 연습할 수 있습니다. 일반 종목은 개인 최고점으로 경쟁합니다. 이번 주는 월요일부터 집계합니다. 상위 30명과 내 최고 기록을 표시하며 동점은 성공 횟수, 평균 위치 오차 순입니다.</p>
-  <details><summary>로그인과 기록 공개 안내</summary><p>일반 게임과 순위 조회는 로그인 없이 가능합니다. 오늘의 도전에는 구글 로그인과 닉네임이 필요합니다. 구글 계정 정보는 Supabase 인증에 쓰이며 순위표에는 닉네임과 경기 기록만 공개됩니다. 닉네임을 저장한 뒤 시작한 실전 단일 배속 경기만 자동 등록합니다. 오늘의 도전은 매일 첫 완주만 인정합니다. 재도전 점수는 제외합니다. 로그아웃 후에도 기존 기록은 남습니다.</p></details>
+  <p>오늘의 도전은 한국 시간 자정에 바뀌는 종합 10문제입니다. 로그인 후 닉네임을 설정한 계정의 첫 완주만 등록되며 이후에는 연습할 수 있습니다. 공식 랭킹전은 종목별 지정 배속에서 최고점으로 경쟁합니다. 다른 배속은 이전 기록 조회용입니다. 이번 주는 월요일부터 집계합니다. 상위 30명과 내 최고 기록을 표시하며 동점은 성공 횟수, 평균 위치 오차 순입니다.</p>
+  <details><summary>로그인과 기록 공개 안내</summary><p>일반 게임과 순위 조회는 로그인 없이 가능합니다. 공식 랭킹전과 오늘의 도전에는 구글 로그인과 닉네임이 필요합니다. 구글 계정 정보는 Supabase 인증에 쓰이며 순위표에는 닉네임과 경기 기록만 공개됩니다. 일반 훈련은 이 기기에만 저장합니다. 오늘의 도전은 매일 첫 완주만 인정합니다. 재도전 점수는 제외합니다. 로그아웃 후에도 기존 기록은 남습니다.</p></details>
 </dialog>
 <script>/* Positions use metres from the halfway line towards the right goal.
    Player x is the projected goal-side edge of playable body parts.
@@ -2536,7 +2578,7 @@ ${m}`}var E=class extends Error{constructor({message:e,code:t,cause:r,name:s}){v
 const rankConfig={url:"https://zypehiiqsthggojaogrc.supabase.co",key:"sb_publishable_gyNZQyLVXzyhR5XvJLgpSQ_BTBN6cpm"};
 
 ;
-function createLeague({available,preferred,speedLabel,play}){
+function createLeague({available,fixed,rule,speedLabel,play}){
   const $=id=>document.getElementById(id),dialog=$('league'),game=$('rfGame'),pace=$('rfSpeed'),period=$('rfPeriod');
   const set=(id,t)=>$(id).textContent=t;
   const labels={...Training.labels,daily:'오늘의 도전'};
@@ -2546,7 +2588,7 @@ function createLeague({available,preferred,speedLabel,play}){
   const configured=!!(url&&key);
   let auth,uid='',nick='',match,version=0,identity=0;
   const info=t=>set('rfInfo',t);
-  const help='실전 경기 시작 전에 구글 로그인과 닉네임 설정을 마치면 기록이 자동 등록됩니다.';
+  const help='순위는 누구나 볼 수 있습니다. 공식 랭킹전과 오늘의 도전은 로그인 후 참가하세요.';
   async function rpc(method,params={},owner=''){
     const {data:{session}}=await auth.getSession();
     if(owner&&session?.user.id!==owner)throw Error('identity');
@@ -2561,7 +2603,7 @@ function createLeague({available,preferred,speedLabel,play}){
     }finally{clearTimeout(timer)}
   }
   function account(){
-    $('dailyStart').querySelector('small').textContent=!uid?'로그인 필요':!nick?'닉네임 설정':'공식 기록 1일 1회';
+
     set('rfUser',nick|| (uid?'닉네임 설정':'게스트'));
     $('rfLogin').hidden=!!uid;$('rfLogout').hidden=!uid;$('rfEdit').hidden=!nick;
     $('rfForm').hidden=!uid||!!nick;
@@ -2576,21 +2618,30 @@ function createLeague({available,preferred,speedLabel,play}){
       try{
         const n=await rpc('profile',{},id);
         if(current!==identity)return;
-        nick=n||'';account();info(n?'단일 배속 실전 기록이 자동 등록됩니다.':'공개할 닉네임을 2~12자로 정해 주세요. 실명은 피해주세요.');
+        nick=n||'';account();info(n?'공식 랭킹전과 오늘의 도전에 참가할 수 있습니다.':'공개할 닉네임을 2~12자로 정해 주세요. 실명은 피해주세요.');
       }catch{if(current===identity)info('프로필을 불러올 수 없습니다. 계정과 서버 설정을 확인하세요.')}
     }
     if(dialog.open)board();
   }
   function caption(done=false){
     const k=game.value;
-    if(k==='daily'&&!nick)return set('rfDaily',uid?'닉네임 설정 후 도전하기':'구글 로그인 후 도전하기');
-    set('rfDaily',k==='daily'?(done?'오늘의 도전 연습 · 기록 유지':'오늘의 도전 시작 · 종합 10문제 · 1배'):labels[k]+' 시작 · 실전 '+speedLabel(+pace.value));
+    const past=+pace.value!==fixed(k);
+    if(past) {
+      rule('rfRule','blue','이전 배속 기록 · 조회 전용');
+      return set('rfDaily','공식 '+speedLabel(fixed(k))+' 순위 보기');
+    }
+    if(k==='daily'&&done)rule('rfRule','yellow','오늘의 도전 기록 완료 · 재도전은 연습만 가능합니다.');
+    else rule('rfRule','green',k==='daily'?'공식 랭킹 반영 · 오늘 첫 완주만 인정':'공식 랭킹 반영 · '+speedLabel(fixed(k))+' 고정');
+    if(!nick)return set('rfDaily',uid?'닉네임 설정 후 도전하기':'구글 로그인 후 도전하기');
+    set('rfDaily',k==='daily'?(done?'오늘의 도전 연습 · 기록 유지':'오늘의 도전 시작 · 종합 10문제 · 1배'):labels[k]+' · 공식전 시작');
   }
   async function board(){
     caption();
+    $('rfDaily').disabled=game.value==='daily'&&!!nick;
     const request=++version,kind=game.value;
     $('rfList').replaceChildren();
     const status=t=>set('rfMine',t);
+    if($('rfDaily').disabled)rule('rfRule','yellow','오늘의 기록 확인 중…');
     if(!auth){status('온라인 랭킹 준비 중');return}
     status('순위 조회 중…');
     try{
@@ -2598,7 +2649,7 @@ function createLeague({available,preferred,speedLabel,play}){
       if(request!==version)return;
       const n=kind==='exam'?20:kind==='corner'?5:kind==='position'?3:10;
       const mine=b.list.find(r=>r.mine);
-      caption(!!mine);
+      caption(!!mine);$('rfDaily').disabled=false;
       status(!b.count?'아직 등록된 기록이 없습니다':mine?'내 순위 '+mine.place+' / '+b.count+'명 · '+mine.attempts+'경기':'참가자 '+b.count+'명');
       for(const r of b.list){
         const tr=document.createElement('tr');if(r.mine)tr.className='current';
@@ -2607,25 +2658,29 @@ function createLeague({available,preferred,speedLabel,play}){
         }
         $('rfList').append(tr)
       }
-    }catch{if(request===version)status('조회 실패 · 다시 시도해 주세요')}
+    }catch{if(request===version){status('조회 실패 · 다시 시도해 주세요');if(kind==='daily')rule('rfRule','yellow','오늘의 기록을 확인하려면 새로고침을 누르세요.')}}
   }
   function filters(v){
     const day=game.value==='daily';
-    period.disabled=day;
+    period.disabled=day;$('archive').hidden=day;$('archive').open=false;
     if(day)period.value='today';else if(period.value==='today')period.value='week';
     const values=day?[1]:available(game.value);
     pace.disabled=day;
     pace.replaceChildren(...values.map(s=>new Option(speedLabel(s),s)));
-    pace.value=values.includes(v)?v:day?1:preferred(game.value);
+    pace.value=fixed(game.value);
     board()
   }
   function open(k,v){
     game.value=k;filters(v);dialog.showModal();dialog.scrollTop=0
   }
   $('rankClose').onclick=()=>dialog.close();
+  $('archive').ontoggle=()=>{
+    if(!$('archive').open&&+pace.value!==fixed(game.value)){pace.value=fixed(game.value);board()}
+  };
   game.onchange=()=>filters();period.onchange=pace.onchange=$('rfRefresh').onclick=board;
   $('rfDaily').onclick=()=>{
-    if(game.value==='daily'&&!nick){
+    if(+pace.value!==fixed(game.value)){pace.value=fixed(game.value);board();return}
+    if(!nick){
       if(!uid)return $('rfLogin').click();
       $('rfName').focus();return;
     }
@@ -2639,7 +2694,7 @@ function createLeague({available,preferred,speedLabel,play}){
     try{
       const saved=await rpc('profile',{p_nick:n},id);
       if(id!==uid)return;
-      nick=saved;account();info('저장 완료 · 다음 실전 경기부터 자동 등록됩니다.');board()
+      nick=saved;account();info('저장 완료 · 공식 경기에 참가할 수 있습니다.');board()
     }catch(e){info(e.message==='duplicate'?'이미 쓰는 닉네임입니다.':'저장 실패 · 로그인과 서버 연결을 확인하세요.')}
   };
   $('rfLogin').onclick=async()=>{
@@ -2666,7 +2721,7 @@ function createLeague({available,preferred,speedLabel,play}){
       const {data}=await auth.getSession();await identify(data.session);
       if(callback){
         window.history.replaceState(null,'',location.pathname);
-        open(sessionStorage.getItem('refiq-return-mode')==='daily'?'daily':'basic',1);
+        const back=sessionStorage.getItem('refiq-return-mode');open(Object.hasOwn(labels,back)?back:'basic');
         sessionStorage.removeItem('refiq-return-mode');
         if(error||!data.session)info('로그인 미완료 · 같은 브라우저에서 다시 시도하세요.')
       }
@@ -2675,14 +2730,14 @@ function createLeague({available,preferred,speedLabel,play}){
   let saving=null;
   function status(m,t){if(match===m)set('endRank',t+' · 전체 랭킹')}
   function start(k,v,mode,day){
-    if(k==='daily'&&(!auth||!uid||!nick)){
-      open('daily',1);
-      info(uid?'오늘의 도전은 닉네임을 저장한 후 참여할 수 있습니다.':'오늘의 도전은 구글 로그인이 필요합니다. 일반 경기와 순위 조회는 로그인 없이 가능합니다.');
+    if(mode==='match'&&(!auth||!uid||!nick)){
+      open(k,v);
+      info(uid?'공식 경기는 닉네임을 저장한 후 참여할 수 있습니다.':'공식 경기는 구글 로그인이 필요합니다. 일반 경기와 순위 조회는 로그인 없이 가능합니다.');
       return false;
     }
     const m=match={k,v,uid,day};
-    if(mode!=='match')return status(m,'연습 기록');
-    if(!auth||!nick)return status(m,'기기 기록');
+    if(mode==='local')return status(m,'개인 기록만 저장');
+    if(!auth||!nick)return false;
     // A new ticket replaces the previous one, so let any pending finish commit first.
     const issue=()=>rpc('begin',{p_game:k==='daily'?'daily2':k,p_speed:v*4},m.uid);
     m.ticket=(saving?saving.then(issue):issue()).catch(()=>false);
@@ -2693,10 +2748,10 @@ function createLeague({available,preferred,speedLabel,play}){
       }
     });
     status(m,'기록 확인 중')
-    if(k==='daily')return m.ticket.then(t=>{
+    return m.ticket.then(t=>{
       if(m!==match)return false;
-      if(t===false||uid!==m.uid||!nick){
-        open('daily',1);info('참가 자격을 확인하지 못했습니다. 로그인 상태와 인터넷 연결을 확인하고 다시 시도하세요.');
+      if(t===false||(t===null&&k!=='daily')||uid!==m.uid||!nick){
+        open(k,v);info('참가 자격을 확인하지 못했습니다. 로그인 상태와 인터넷 연결을 확인하고 다시 시도하세요.');
         return false;
       }
       return true;
@@ -2710,8 +2765,8 @@ function createLeague({available,preferred,speedLabel,play}){
   }
   async function save(rows,v){
     const m=match;if(!m)return;
-    if(v!==m.v)return status(m,'배속 변경으로 제외');
     if(!m.ticket)return;
+    if(v!==m.v)return status(m,'배속 변경으로 제외');
     const list=rows.map(({area,right,diff,parts,group})=>({area,right,diff,parts,group,day:m.day}));
     try{
       const ticket=await m.ticket;if(ticket===null&&m.k==='daily')return status(m,'연습 · 오늘 첫 기록 유지');if(!ticket)throw Error();
@@ -2720,7 +2775,7 @@ function createLeague({available,preferred,speedLabel,play}){
       if(dialog.open)board()
     }catch{status(m,'등록 실패 · 기기 기록 유지')}
   }
-  return {open,start,submit,results(){open(match.k,match.v)}}
+  return {open,start,submit,ready:()=>!!(uid&&nick),results(){open(match.k,match.v)}}
 }
 
 ;
@@ -2807,16 +2862,32 @@ function createLeague({available,preferred,speedLabel,play}){
     const v=Number(storage.read(keyForSpeed(k)));
     return available(k).includes(v)?v:available(k)[0];
   };
-  let dailyRun=false,dayNumber=0;
-  const league=createLeague({available,preferred,speedLabel:v=>speedLabel(v),play(k,v){
-    dailyRun=k==='daily';subject=dailyRun?'exam':k;mode='match';speed=dailyRun?1:v;start()
+  let dailyRun=false,official=false,dayNumber=0;
+  const fixed=k=>slow(k) ? .5 : 1;
+  const savedMode=()=>storage.read('mode')==='practice'?'practice':'match';
+  function rule(id,color,text){$(id).dataset.color=color;put(id,text)}
+  const league=createLeague({available,fixed,rule,speedLabel:v=>speedLabel(v),play(k,v){
+    dailyRun=k==='daily';official=true;subject=dailyRun?'exam':k;mode='match';speed=fixed(k);start()
   }});
-  listen('dailyStart',()=>{dailyRun=true;subject='exam';mode='match';speed=1;start()});
+  listen('dailyStart',()=>league.open('daily',1));
+  listen('rankOpen',()=>league.open(subject));
+  function choose(ranked){
+    official=ranked;dailyRun=false;
+    $('freeTab').setAttribute('aria-pressed',!ranked);
+    $('rankTab').setAttribute('aria-pressed',ranked);
+    rule('trainRule',ranked?'green':'blue',ranked?'공식 랭킹 반영 · 지정 배속 · 구글 로그인 필요':'개인 기록만 저장 · 배속 자유 변경');
+  }
+  function training(ranked=false){
+    choose(ranked);$('training').showModal();$('training').scrollTop=0;
+  }
+  listen('trainOpen',()=>training());
+  listen('freeTab',()=>choose(false));listen('rankTab',()=>choose(true));
+  listen('closeTraining',()=>$('training').close());
   listen('openRank',()=>league.open($('recordGame').value));
   listen('endRank',league.results);
   const pace=()=>subject==='exam'&&slow(game?.area)?speed*.5:speed;
   let speed=preferred('basic'),mode=storage.read('mode')==='practice'?'practice':'match';
-  const modeLabel=m=>m==='practice'?'연습':'실전';
+  const modeLabel=m=>m==='practice'?'기준선 켜기':'기준선 끄기';
   const speedLabel=n=>n==='mixed'?'혼합':(Number.isInteger(n)?n.toFixed(1):String(n))+'배';
   let subject='basic',action='none',lesson='',demoKind='',demoClock=0;
   const isOff=k=>['basic','deep','master'].includes(k);
@@ -2835,7 +2906,10 @@ function createLeague({available,preferred,speedLabel,play}){
   const high=(m,v,k)=>Number(storage.read(recordKey(m,v,k)))||0;
   function setup(k){
     dailyRun=false;
-    subject=k;speed=preferred(k);
+    subject=k;speed=official?fixed(k):preferred(k);mode=official?'match':savedMode();
+    show('freeSettings',!official);
+    rule('setupRule',official?'green':'blue',official?'공식 랭킹 반영 · '+speedLabel(speed)+' 고정 · '+(league.ready()?'실전':'로그인 및 닉네임 필요'):'개인 기록만 저장 · 배속 자유 변경');
+    $('start').textContent=official&&!league.ready()?'로그인하고 시작':'경기 시작';
     layers('setup');sound('click');
     put('setupTitle',isOff(k)?'오프사이드':Training.labels[k]);
     show('levels',isOff(k));
@@ -2843,9 +2917,9 @@ function createLeague({available,preferred,speedLabel,play}){
     put('length',briefs[k][0]);put('description',briefs[k][1]);controls();
     $('setup').firstElementChild.scrollTop=0;
   }
-  for(const b of document.querySelectorAll('[data-game]'))b.onclick=()=>setup(b.dataset.game==='offside'?'basic':b.dataset.game);
+  for(const b of document.querySelectorAll('[data-game]'))b.onclick=()=>{$('training').close();setup(b.dataset.game==='offside'?'basic':b.dataset.game)};
   for(const b of document.querySelectorAll('[data-level]'))b.onclick=()=>setup(b.dataset.level);
-  listen('closeSetup',home);
+  listen('closeSetup',()=>{const ranked=official;home();training(ranked)});
   $('setup').addEventListener('click',e=>{if(e.target===$('setup'))home()});
   for(const [key,value] of Object.entries(Training.labels))$('recordGame').add(new Option(value,key));
   $('recordGame').onchange=records;
@@ -2858,12 +2932,12 @@ function createLeague({available,preferred,speedLabel,play}){
     for(const btn of document.querySelectorAll('[data-mode]'))btn.setAttribute('aria-pressed',btn.dataset.mode===mode);
     for(const btn of document.querySelectorAll('[data-speed]')){
       btn.hidden=!available(subject).includes(+btn.dataset.speed);
-      btn.disabled=dailyRun;
+      btn.disabled=official;
       btn.setAttribute('aria-pressed',+btn.dataset.speed===speed);
     }
-    put('liveMode',modeLabel(mode)+' · '+speedLabel(pace()));
+    put('liveMode',(dailyRun?'오늘':official?'공식':'훈련')+' · '+speedLabel(pace()));
     put('best',dailyRun?'첫 경기만 반영':high(mode,speed)+'점');
-    put('speedNote',dailyRun?'오늘의 도전은 실전 1배로 고정됩니다.':retrying?'재도전과 복습은 최초 점수에 반영되지 않습니다.':'여러 속도로 진행한 경기는 혼합 기록에 저장됩니다.');
+    put('speedNote',dailyRun?'오늘의 도전은 실전 1배로 고정됩니다.':official?'공식 랭킹전은 배속을 변경할 수 없습니다.':retrying?'재도전과 복습은 최초 점수에 반영되지 않습니다.':'여러 속도로 진행한 경기는 혼합 기록에 저장됩니다.');
   }
   for(const el of document.querySelectorAll('.speeds')){
     for(const v of speeds){
@@ -2912,7 +2986,7 @@ function createLeague({available,preferred,speedLabel,play}){
     document.activeElement?.blur?.();
     mixer.setPhase(menu?'home':phase);
   }
-  function home(){dailyRun=false;mode=storage.read('mode')==='practice'?'practice':'match';layers('home');controls();updateSound()}
+  function home(){dailyRun=false;official=false;mode=storage.read('mode')==='practice'?'practice':'match';layers('home');controls();updateSound()}
   function helpTab(basic){
     show('basicText',basic);show('gradingText',!basic);
     $('basic').classList.toggle('selected',basic);$('grading').classList.toggle('selected',!basic);
@@ -2957,20 +3031,20 @@ function createLeague({available,preferred,speedLabel,play}){
     $('wave').querySelector('kbd').textContent='스페이스바';
     put('count',' / '+rounds.length);updateHint();
   }
-  let checkingDaily=false;
+  let checkingEntry=false;
   async function start(){
-    if(checkingDaily)return;
-    if(dailyRun)speed=1;
+    if(checkingEntry)return;
+    if(official)speed=fixed(subject);
     dayNumber=Math.floor((Date.now()+9*3600000)/86400000);
     activate();
-    if(dailyRun){
+    if(official){
       const previous=phase;
-      checkingDaily=true;
+      checkingEntry=true;
       $('app').inert=true;
       try{
-        if(!await league.start('daily',1,mode,dayNumber)||phase!==previous)return;
-      }finally{checkingDaily=false;$('app').inert=false}
-    }else league.start(subject,speed,mode,dayNumber);
+        if(!await league.start(dailyRun?'daily':subject,speed,mode,dayNumber)||phase!==previous)return;
+      }finally{checkingEntry=false;$('app').inert=false}
+    }else league.start(subject,speed,'local',dayNumber);
     let seed=Math.imul(dayNumber,2654435761)>>>0;
     const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
     rounds=Training.games(dailyRun?'daily':subject,dailyRun?random:undefined);index=0;rows=[];studyList=[];studyAt=-1;
@@ -3161,7 +3235,7 @@ function createLeague({available,preferred,speedLabel,play}){
     const s=Training.summary(rows);
     const count=rows.length-s.correct;
     studyAt=-1;layers('finish');
-    put('finalMode',(dailyRun?'오늘의 도전':Training.labels[subject])+' · '+modeLabel(mode)+' · '+speedLabel(recordSpeed())+' · 최초 점수');
+    put('finalMode',(dailyRun?'오늘의 도전':(official?'공식 랭킹전 · ':'일반 훈련 · ')+Training.labels[subject])+ (official?'':' · '+modeLabel(mode))+' · '+speedLabel(recordSpeed())+' · 최초 점수');
     put('correct',s.correct+' / '+rows.length);put('avgError',s.error.toFixed(1)+'m');put('avgResponse',s.response);
     put('grade',s.grade);put('total',s.score+'점');
     const parts={
@@ -3179,6 +3253,7 @@ function createLeague({available,preferred,speedLabel,play}){
     put('learned',Math.round((s.correct+resolved.size)*100/rows.length)+'%');
     put('record',recordText);
     show('study',count>0);
+    $('finish').querySelector('.restart').textContent=dailyRun?'다시 연습':'새 경기';
     $('finish').querySelector('.restart').className='btn restart '+(count?'secondary':'primary');
     $('finish').firstElementChild.scrollTop=0;sound('whistle');
   }
@@ -3256,7 +3331,7 @@ function createLeague({available,preferred,speedLabel,play}){
   $('lesson').addEventListener('click',e=>{if(e.target===$('lesson'))closeLesson()});
   const known=['ArrowLeft','ArrowRight','Space','KeyA','KeyD','KeyW','Escape','KeyP','Enter'];
   window.addEventListener('keydown',e=>{
-    if(checkingDaily||$('league').open)return;
+    if(checkingEntry||$('league').open||$('training').open)return;
     if(e.metaKey||e.ctrlKey||e.altKey||!known.includes(e.code))return;
     if(lesson){if(e.code==='Escape')closeLesson();return}
     if(e.code==='Enter'&&document.activeElement?.matches('.credit a'))return;
@@ -3279,7 +3354,7 @@ function createLeague({available,preferred,speedLabel,play}){
     }else if(e.code==='Escape'||e.code==='KeyP'){
       if(phase==='help'||phase==='records'||phase==='setup')home();else pause();
     }else if(e.code==='Enter'){
-      if(phase==='home')setup('basic');else if(phase==='setup')start();else if(phase==='help')home();
+      if(phase==='home')training();else if(phase==='setup')start();else if(phase==='help')home();
       else if(phase==='review')feedback();
       else if(phase==='feedback')next();
       else if(phase==='pause')pause();
