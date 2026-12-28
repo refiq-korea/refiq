@@ -536,6 +536,9 @@ tr.current{color:var(--lime);background:#173d66}
 #possession[data-team="free"]{color:#e0edff}
 @media(orientation:landscape) and (max-width:650px){#possession{font-size:11px}}
 #waveLeft{display:none}
+#callKeys{margin-top:.65em;font-size:clamp(12px,1.55vw,24px);color:var(--lime);white-space:normal;line-height:1.5}
+#introRound:has(#callKeys:not([hidden])){padding-inline:1em;max-width:96vw;width:max-content}
+@media(pointer:coarse){#callKeys{display:none}}
 #league{margin:auto;width:min(620px,95vw);max-width:none;max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:linear-gradient(145deg,#153665,#06132d);color:white;border:2px solid #769ad2;border-radius:12px;padding:clamp(12px,3vw,26px);font-size:clamp(13px,1.4vw,16px);scrollbar-width:thin}
 #league::backdrop{background:#02091ed9}
 #league .heading{margin:0 0 12px}
@@ -726,7 +729,7 @@ tr.current{color:var(--lime);background:#173d66}
   <div id="legend"><span id="liveMode"></span><span id="teams"><i class="red"></i>빨강 → <i class="blue"></i>← 파랑</span><span id="possession" hidden></span></div>
   <div id="liveHint" hidden></div>
   <div class="rotateTip">가로로 돌리면 경기장이 더 크게 보입니다</div>
-  <div id="introRound"><div id="order"></div><strong id="pattern"></strong></div>
+  <div id="introRound"><div id="order"></div><strong id="pattern"></strong><div id="callKeys" hidden></div></div>
   <div id="inputs">
     <div class="move">
       <button id="left" aria-label="왼쪽 이동"><svg viewBox="0 0 24 24"><path d="M14 4 6 12l8 8M6 12h15"/></svg></button>
@@ -3058,6 +3061,8 @@ function createLeague({available,fixed,rule,speedLabel,play}){
     history=[{t:0,...ref,target:ref.x}];layers('ready');controls();prepare();
     const status=studyAt>=0?'오답 복습':retry?'재도전':dailyRun?'오늘의 도전':'라운드';
     put('order',status+' '+pad(index+1)+' / '+rounds.length+'  ·  '+Training.labels[game.group]);put('pattern',game.name);
+    const tips={throw:'A 왼쪽 스로인  ·  D 오른쪽 스로인',corner:'A 골킥  ·  D 코너킥  ·  W 득점  ·  스페이스바 오프사이드'};
+    put('callKeys',tips[game.area]||'');show('callKeys',!!tips[game.area]);
     put('stageName',status);
     put('round',pad(index+1));put('score',rows.length?Training.summary(rows).score:0);
     $('marks').replaceChildren(...rounds.map((_,i)=>{
@@ -3332,6 +3337,18 @@ function createLeague({available,fixed,rule,speedLabel,play}){
   const known=['ArrowLeft','ArrowRight','Space','KeyA','KeyD','KeyW','Escape','KeyP','Enter'];
   window.addEventListener('keydown',e=>{
     if(checkingEntry||$('league').open||$('training').open)return;
+    if(phase==='live'&&!lesson&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&
+       (game.area==='throw'||game.area==='corner')&&
+       !e.target?.closest?.('input,textarea,select,[contenteditable]')){
+      const letters=new Map([['a','KeyA'],['ㅁ','KeyA'],['d','KeyD'],['ㅇ','KeyD'],['w','KeyW'],['ㅈ','KeyW']]);
+      const code=e.code&&e.code!=='Unidentified'?e.code:letters.get(e.key?.toLowerCase());
+      const calls=game.area==='throw'?{KeyA:'left',KeyD:'right'}:{KeyA:'gk',KeyD:'ck',KeyW:'goal'};
+      if(Object.hasOwn(calls,code)){
+        e.preventDefault();
+        if(!e.repeat)signal(calls[code]);
+        return;
+      }
+    }
     if(e.metaKey||e.ctrlKey||e.altKey||!known.includes(e.code))return;
     if(lesson){if(e.code==='Escape')closeLesson();return}
     if(e.code==='Enter'&&document.activeElement?.matches('.credit a'))return;
@@ -3349,8 +3366,8 @@ function createLeague({available,fixed,rule,speedLabel,play}){
     if(e.repeat)return;
     if(e.code.startsWith('Arrow')){
       if(phase==='ready'||phase==='live'){keys.add(e.code==='ArrowLeft'?'left':'right');paintingKeys()}
-    }else if(phase==='live'&&['KeyA','KeyW','KeyD','Space'].includes(e.code)){
-      signal(e.code==='Space'?'off':e.code==='KeyW'?'goal':game.area==='throw'?(e.code==='KeyA'?'left':'right'):(e.code==='KeyA'?'gk':'ck'));
+    }else if(phase==='live'&&e.code==='Space'){
+      signal('off');
     }else if(e.code==='Escape'||e.code==='KeyP'){
       if(phase==='help'||phase==='records'||phase==='setup')home();else pause();
     }else if(e.code==='Enter'){
